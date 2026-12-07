@@ -1,141 +1,197 @@
 [workspace]
-members  = ["xtask", "crates/*", "tools/generate-code", "tools/swc-releaser"]
+members = [
+  "xtask",
+  "bindings/*",
+  "crates/*",
+  "tools/generate-code",
+  "tools/swc-releaser",
+  "tools/swc-native-addon-pack",
+]
 resolver = "2"
 
-  [workspace.package]
-  edition    = "2021"
-  license    = "Apache-2.0"
-  repository = "https://github.com/swc-project/swc.git"
+[workspace.package]
+edition    = "2021"
+license    = "Apache-2.0"
+repository = "https://github.com/swc-project/swc.git"
 
 
-  [workspace.dependencies]
-  # bytecheck version should be in sync with rkyv version. Do not bump individually.
-  bytecheck = "0.8.0"
-  rancor    = "0.1.0"
-  rkyv      = "0.8.8"
+[workspace.dependencies]
+Inflector = { version = "0.11.4", default-features = false }
+allocator-api2 = { version = "0.2.18", default-features = false }
+ansi_term = { version = "0.12.1", default-features = false }
+anyhow = { version = "1.0.98", default-features = false }
+arbitrary = { version = "1", default-features = false }
+arrayvec = { version = "0.7.4", default-features = false }
+ascii = { version = "1.1.0", default-features = false }
+assert_cmd = { version = "2.0.17", default-features = false }
+assert_fs = { version = "1.0.13", default-features = false }
+auto_impl = { version = "1.2.0", default-features = false }
+backtrace = { version = "0.3", default-features = false, features = ["std"] }
+base64 = { version = "0.23.0", features = ["std"], default-features = false }
+bitflags = { version = "2.5.0", default-features = false }
+blake3 = { version = "1.5.4", default-features = false }
+browserslist-rs = { version = "0.22.0", default-features = false, features = [
+  "deflate",
+] }
+bumpalo = { version = "3.16.0", default-features = false }
+bytes-str = { version = "0.2.5", default-features = false }
+cargo_metadata = { version = "0.18.1", default-features = false }
+changesets = { version = "0.5.0", default-features = false }
+chrono = { version = "0.4.38", default-features = false }
+codspeed-criterion-compat = { version = "6.0.0", default-features = true }
+compact_str = { version = "0.10.0", default-features = false }
+console_error_panic_hook = { version = "0.1.7", default-features = false }
+copyless = { version = "0.1.5", default-features = false }
+criterion = { version = "0.8.0", default-features = false }
+dashmap = { version = "6.1.0", default-features = false }
+dialoguer = { version = "0.12.0", default-features = false }
+difference = { version = "2", default-features = false }
+dragonbox_ecma = { version = "0.1.12", default-features = false, features = [
+  "ecma",
+] }
+either = { version = "1.10.0", default-features = false }
+enumset = { version = "1.1.2", default-features = false }
+flate2 = { version = "1.0", default-features = false, features = [
+  "rust_backend",
+] }
+getrandom = { version = "0.3.3", default-features = false }
+glob = { version = "0.3.0", default-features = false }
+globset = { version = "0.4.16", default-features = false }
+hashbrown = { version = "0.14.5", default-features = false }
+hex = { version = "0.4.3", features = ["alloc"], default-features = false }
+humansize = { version = "2.1.3", default-features = false }
+indexmap = { version = "2.0.0", features = ["std"], default-features = false }
+is-macro = { version = "0.3.5", default-features = false }
+js-sys = { version = "0.3.77", default-features = false }
+jsonc-parser = { version = "0.34.0", default-features = false }
+kstring = { version = "2.0.0", default-features = false }
+lazy_static = { version = "1.4.0", default-features = false }
+lexical = { version = "7.0.0", features = [
+  "std",
+  "parse-floats",
+  "parse-integers",
+], default-features = false }
+lightningcss = { version = "1.0.0-alpha.68", default-features = false }
+lru = { version = "0.19.0", default-features = false }
+memchr = { version = "2.6.1", default-features = false }
+miette = { version = "7.6.0", default-features = false }
+napi = { version = "3", default-features = false }
+napi-build = { version = "2", default-features = false }
+napi-derive = { version = "3", default-features = false }
+new_debug_unreachable = { version = "1.0.6", default-features = false }
+nom = { version = "8.0.0", default-features = false }
+notify = "8.0.0"
+num-bigint = { version = "0.4.3", default-features = false }
+num_cpus = { version = "1.13.1", default-features = false }
+once_cell = { version = "1.19.0", features = ["std"], default-features = false }
+owo-colors = { version = "4.2.1", default-features = false }
+par-core = { version = "2.1.0", default-features = false }
+par-iter = { version = "2.0.1", default-features = false }
+parking_lot = { version = "0.12.1", default-features = false }
+path-absolutize = { version = "4.0.0", default-features = false }
+path-clean = { version = "1.0", default-features = false }
+pathdiff = { version = "0.2.1", default-features = false }
+petgraph = { version = "0.7.1", default-features = false }
+phf = { version = "0.14.0", default-features = false }
+pretty_assertions = { version = "1.3", features = [
+  "std",
+], default-features = false }
+proc-macro2 = { version = "1.0.24", default-features = false }
+quote = { version = "1.0.7", default-features = false }
+radix_fmt = { version = "1.0.0", default-features = false }
+rand = { version = "0.10.0", default-features = false }
+rayon = { version = "1.7.0", default-features = false }
+regex = { version = "1.5.4", features = [
+  "std",
+  "unicode",
+], default-features = false }
+regress = { version = "0.12.0", features = ["std"], default-features = false }
+relative-path = { version = "2.0.0", default-features = false, features = [
+  "std",
+  "alloc",
+] }
+rustc-hash = { version = "2", default-features = false }
+ryu-js = { version = "1.0.0", default-features = false }
+scoped-tls = { version = "1.0.1", default-features = false }
+semver = { version = "1.0.20", default-features = false }
+seq-macro = { version = "0.3", default-features = false }
+serde = { version = "1.0.225", default-features = false }
+serde-wasm-bindgen = { version = "0.6.5", default-features = false }
+serde_derive = { version = "1.0.225", default-features = false }
+serde_json = { version = "1.0.140", features = [
+  "alloc",
+], default-features = false }
+sha1 = { version = "0.11.0", default-features = false }
+sha2 = { version = "0.11.0", default-features = false }
+shrink-to-fit = { version = "0.2.1", default-features = false }
+siphasher = { version = "1.0.0", default-features = false }
+smallvec = { version = "1.8.0", default-features = false }
+smol_str = { version = "0.3.0", default-features = false }
+st-map = { version = "0.2.0", default-features = false }
+string_cache = { version = "0.11.0", default-features = false }
+swc_sourcemap = { version = "10.0.5", path = "crates/swc_sourcemap", default-features = false }
+# Keep syn 2 until the public macro helper API can migrate with its consumers.
+syn = { version = "2", features = [
+  "derive",
+  "parsing",
+  "printing",
+  "clone-impls",
+  "proc-macro",
+], default-features = false }
+tempfile = { version = "3.6.0", default-features = false }
+termcolor = { version = "1.0", default-features = false }
+thiserror = { version = "2.0.0", default-features = false }
+tokio = { version = "1", default-features = false }
+toml = { version = "1.0.0", default-features = false }
+tracing = { version = "0.1.41", default-features = false }
+tracing-subscriber = { version = "0.3.20", default-features = false }
+triomphe = { version = "0.1.13", default-features = false }
+unicode-id-start = { version = "1.2.0", default-features = false }
+unicode-width = { version = "0.2.1", default-features = false }
+url = { version = "2.5.4", default-features = false }
+walkdir = { version = "2.4.0", default-features = false }
+# Keep wasi-common and wasmtime on the same LTS line for the current toolchain.
+wasi-common          = { version = "36.0.20", default-features = false }
+wasm-bindgen         = { version = "0.2.100", default-features = false }
+wasm-bindgen-futures = { version = "0.4.50", default-features = false }
+# wasmer-wasix 0.601 requires exactly Wasmer 6.1.0-rc.3.
+wasmer       = { version = "6.1.0-rc.3", default-features = false }
+wasmer-wasix = { version = "0.601.0-rc.3", default-features = false }
+wasmtime     = { version = "36.0.20", default-features = false }
 
 
-  Inflector                 = "0.11.4"
-  allocator-api2            = "0.2.18"
-  ansi_term                 = "0.12.1"
-  anyhow                    = "1.0.81"
-  arbitrary                 = "1"
-  arrayvec                  = "0.7.4"
-  ascii                     = "1.1.0"
-  assert_cmd                = "2.0.12"
-  assert_fs                 = "1.0.13"
-  auto_impl                 = "1.2.0"
-  backtrace                 = "0.3.61"
-  base64                    = "0.21.0"
-  bitflags                  = "2.5.0"
-  browserslist-rs           = "0.17.0"
-  bumpalo                   = "3.16.0"
-  cargo_metadata            = "0.18.1"
-  cfg-if                    = "1.0.0"
-  changesets                = "0.2.2"
-  chili                     = "=0.2.0"
-  chrono                    = "0.4.38"
-  codspeed-criterion-compat = "2.6.0"
-  compact_str               = "0.7.1"
-  console_error_panic_hook  = "0.1.7"
-  copyless                  = "0.1.5"
-  crc                       = "2.1.0"
-  criterion                 = "0.5.1"
-  crossbeam-queue           = "0.3.11"
-  dashmap                   = "5.5.3"
-  dialoguer                 = "0.10.2"
-  difference                = "2"
-  either                    = "1.10.0"
-  enumset                   = "1.1.2"
-  flate2                    = "1.0"
-  futures                   = "0.3"
-  glob                      = "0.3.0"
-  hashbrown                 = "0.14.5"
-  hex                       = "0.4.3"
-  indexmap                  = "2.0.0"
-  is-macro                  = "0.3.5"
-  js-sys                    = "0.3.59"
-  jsonc-parser              = "0.21.0"
-  kstring                   = "2.0.0"
-  lazy_static               = "1.4.0"
-  lexical                   = "6.1.0"
-  lru                       = "0.10.0"
-  memchr                    = "2.6.1"
-  miette                    = "7.2.0"
-  napi                      = { version = "2.0.0", default-features = false }
-  napi-derive               = { version = "2.0.0", default-features = false }
-  new_debug_unreachable     = "1.0.6"
-  nom                       = "7.1.3"
-  ntest                     = "0.7.2"
-  num-bigint                = "0.4.3"
-  num-traits                = "0.2.15"
-  num_cpus                  = "1.13.1"
-  once_cell                 = "1.19.0"
-  parking_lot               = "0.12.1"
-  path-absolutize           = "3.0.11"
-  pathdiff                  = "0.2.1"
-  petgraph                  = "0.6.0"
-  phf                       = "0.11.2"
-  pretty_assertions         = "1.3"
-  proc-macro2               = "1.0.24"
-  ptr_meta                  = "0.3.0"
-  quote                     = "1.0.7"
-  radix_fmt                 = "1.0.0"
-  rand                      = "0.8.5"
-  rayon                     = "1.7.0"
-  regex                     = "1.5.4"
-  relative-path             = "1.6.1"
-  reqwest                   = "0.11.14"
-  rustc-hash                = "2"
-  ryu-js                    = "1.0.0"
-  scoped-tls                = "1.0.1"
-  semver                    = "1.0.20"
-  serde                     = "1.0.197"
-  serde-wasm-bindgen        = "0.4.5"
-  serde_derive              = "1.0.197"
-  serde_json                = "1.0.115"
-  sha1                      = "0.10.6"
-  sha2                      = "0.10.8"
-  shrink-to-fit             = "0.2.1"
-  siphasher                 = "0.3.9"
-  smallvec                  = "1.8.0"
-  smartstring               = "1.0.1"
-  smol_str                  = "0.2.0"
-  sourcemap                 = "9.0.0"
-  st-map                    = "0.2.0"
-  string_cache              = "0.8.7"
-  syn                       = "2"
-  tempfile                  = "3.6.0"
-  termcolor                 = "1.0"
-  thiserror                 = "1.0.30"
-  tokio                     = { version = "1", default-features = false }
-  toml                      = "0.8.2"
-  tracing                   = "0.1.40"
-  tracing-chrome            = "0.5.0"
-  tracing-futures           = "0.2.5"
-  tracing-subscriber        = "0.3.18"
-  triomphe                  = "0.1.13"
-  typed-arena               = "2.0.1"
-  unicode-id                = "0.3"
-  unicode-id-start          = "1.2.0"
-  unicode-width             = "0.1.4"
-  url                       = "2.5.4"
-  vergen                    = { version = "9.0.0", default-features = false }
-  virtual-fs                = { version = "0.19.0", default-features = false }
-  walkdir                   = "2.4.0"
-  wasm-bindgen              = "0.2.91"
-  wasm-bindgen-futures      = "0.4.41"
-  wasmer                    = { version = "=5.0.5-rc1", default-features = false }
-  wasmer-wasix              = { version = "0.35.0", default-features = false }
+cbor4ii = { version = "1.2", default-features = false }
+
+[workspace.metadata.cargo-shear]
+# `serde` is used when #[ast_node] is expanded
+# the rests are used for enabling features
+ignored = [
+  "par-core",
+  "serde",
+  "napi",
+  "napi-derive",
+  "indexmap",
+  "tracing",
+  "num-bigint",
+  "swc_ecma_utils",
+  "swc_ecma_transforms_base",
+  "getrandom",
+]
 
 [profile.release]
-lto = true
-
-# We use CARGO_PROFILE_RELEASE_LTO for production builds
-# lto = "fat"
+lto = "fat"
 
 # debug = true
 # opt-level = 'z'
+
+# Strip debug symbols
+strip = "symbols"
+
+# Reduce binary size
+codegen-units = 1
+
+# Abort on panic to remove unwinding code
+panic = "abort"
 
 [profile.bench]
 debug = true
@@ -147,3 +203,175 @@ opt-level = 3
 
 [profile.dev.package."*"]
 opt-level = 3
+
+
+[profile.test.package.swc_ecma_minifier]
+opt-level = 3
+
+[profile.test.package.swc_ecma_transforms_optimization]
+opt-level = 3
+
+[profile.release.package]
+
+[profile.release.package.wasmer-wasix]
+opt-level = "s"
+
+[profile.release.package.cranelift-codegen]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_minifier]
+opt-level = 3
+
+[profile.release.package.swc]
+opt-level = 3
+
+[profile.release.package.swc_ecma_compat_es2015]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_parser]
+opt-level = 3
+
+[profile.release.package.wast]
+opt-level = "s"
+
+[profile.release.package.wasmparser]
+opt-level = "s"
+
+[profile.release.package.browserslist-rs]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_transforms_module]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_transforms_proposal]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_transforms_optimization]
+opt-level = 3
+
+[profile.release.package.swc_ecma_ast]
+opt-level = 3
+
+[profile.release.package.swc_ecma_transforms_base]
+opt-level = 3
+
+[profile.release.package.webc]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_compat_es2022]
+opt-level = "s"
+
+[profile.release.package.regex-automata]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_transforms_typescript]
+opt-level = 3
+
+[profile.release.package.clap]
+opt-level = "s"
+
+[profile.release.package.swc_cli_impl]
+opt-level = "s"
+
+# ICU and internationalization crates (not performance critical)
+[profile.release.package.zerovec]
+opt-level = "s"
+
+[profile.release.package.icu_locid]
+opt-level = "s"
+
+[profile.release.package.icu_properties]
+opt-level = "s"
+
+[profile.release.package.icu_normalizer]
+opt-level = "s"
+
+[profile.release.package.icu_provider]
+opt-level = "s"
+
+[profile.release.package.icu_collections]
+opt-level = "s"
+
+[profile.release.package.icu_locid_transform]
+opt-level = "s"
+
+[profile.release.package.icu_casemap]
+opt-level = "s"
+
+[profile.release.package.icu_casemap_data]
+opt-level = "s"
+
+[profile.release.package.icu_locale_core]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_visit]
+opt-level = "s"
+
+[profile.release.package.swc_sourcemap]
+opt-level = "s"
+
+[profile.release.package.wasmer-config]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_utils]
+opt-level = 3
+
+[profile.release.package.wasmer-compiler]
+opt-level = "s"
+
+[profile.release.package.wasmer]
+opt-level = "s"
+
+[profile.release.package.wasmer-vm]
+opt-level = "s"
+
+[profile.release.package.wasmer-compiler-cranelift]
+opt-level = "s"
+
+[profile.release.package.regalloc2]
+opt-level = "s"
+
+[profile.release.package.swc_plugin_backend_wasmer]
+opt-level = "s"
+
+[profile.release.package.swc_plugin_runner]
+opt-level = "s"
+
+[profile.release.package.globset]
+opt-level = "s"
+
+[profile.release.package.toml_edit]
+opt-level = "s"
+
+[profile.release.package.miette]
+opt-level = "s"
+
+[profile.release.package.swc_ecma_compat_es3]
+opt-level = "s"
+
+[profile.release.package.serde]
+opt-level = "s"
+
+[profile.release.package.regex-syntax]
+opt-level = "s"
+
+[profile.release.package.virtual-fs]
+opt-level = "s"
+
+[profile.release.package.swc_typescript]
+opt-level = "s"
+
+[profile.release.package.wasmer-package]
+opt-level = "s"
+
+[profile.release.package.aho-corasick]
+opt-level = "s"
+
+[profile.release.package.backtrace]
+opt-level = "s"
+
+[profile.release.package.tokio]
+opt-level = "s"
+
+[profile.release.package.napi]
+opt-level = "s"
